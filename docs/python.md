@@ -41,7 +41,7 @@ marks that interface as deprecated.
 `get_spoken_answer(query)` returns the reply of the brain as a string.
 
 `spoken_answer(query, lang=...)` comes from the base class. It translates a query in
-another language to English, and it translates the reply back.
+another language to the language of the brain, and it translates the reply back.
 
 The class turns translation on. When you create it, it loads a translation plugin and a
 language detection plugin. Install and configure them first.

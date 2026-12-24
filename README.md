@@ -76,11 +76,13 @@ print(reply.content)
 - JarbasAi wrote the plugin.
 - Noah Petherbridge created [RiveScript](https://www.rivescript.com/).
 
-The brain has these authors:
+The brain files name these sources:
 
 - Many brain files carry the notice "(C) Noah Petherbridge 2015", under a Creative
   Commons Attribution-ShareAlike International License.
 - The knock-knock jokes are by Square Bear (www.square-bear.co.uk).
+- The code that writes the poems comes from the
+  [haiku generator of 101 Computing](http://www.101computing.net/haiku-generator-in-python/).
 
 ## License
 

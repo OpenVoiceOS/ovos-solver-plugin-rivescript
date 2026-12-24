@@ -15,7 +15,8 @@ This page describes the two classes that the package registers.
 | `opm.agents.chat` | `ovos-solver-rivescript-plugin` | `RivescriptChatEngine` |
 | `neon.plugin.solver` | `ovos-solver-rivescript-plugin` | `RivescriptSolver` |
 
-The two entry points have one name. `ovos-persona` then loads the chat engine.
+The two entry points have one name. `ovos-persona` version `0.8.0a1` or later then loads
+the chat engine.
 
 ## RivescriptChatEngine
 
@@ -26,6 +27,8 @@ returns an `AgentMessage` with the role `ASSISTANT`.
 
 - The engine reads only the last message with the role `USER`.
 - It does not use `session_id`, `lang`, `units` or `tools`.
+- All callers of one engine share one conversation. A game that one user starts changes
+  the replies to the other users.
 - The reply is in the language of the brain. The bundled brain is English.
 - When `messages` has no user text, the reply content is empty.
 - `supports_tools` is `False`.

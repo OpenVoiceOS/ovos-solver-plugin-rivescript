@@ -30,6 +30,8 @@ A persona selects the plugin. A persona is a JSON file that
 [ovos-persona](https://github.com/OpenVoiceOS/ovos-persona) and
 [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) read.
 For OpenVoiceOS, put the file in `~/.config/ovos_persona/`.
+The `handlers` key needs a prerelease of `ovos-persona`, version `0.8.0a1` or later. The
+stable release reads only the `solvers` key.
 
 ```json
 {

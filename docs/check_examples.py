@@ -166,6 +166,9 @@ for name in ("README.md", "docs/configuration.md"):
 check("urllib2 import of the proverbs macro", "imports `urllib2`" in page("docs/brain.md"),
       "import urllib2" in (BRAIN / "thoughts.rive").read_text(encoding="utf-8"))
 
+check("rnd tag of the math game", "`<rnd>` tag" in page("docs/brain.md"),
+      "<rnd " in (BRAIN / "games.rive").read_text(encoding="utf-8"))
+
 port = re.search(r"^EXPOSE (\d+)", page("Dockerfile"), re.M)[1]
 documented = set(re.findall(r"(?:localhost:|port |-p )(\d+)", page("docs/server.md")))
 check("port in docs/server.md", documented, {port})

@@ -1,7 +1,7 @@
 # The bundled brain
 
 <!-- agent-hint
-covers: sample input and replies of the English brain, its games, its known failure
+covers: sample input and replies of the English brain, its games, its known failures
 source: ovos_solver_rivescript_plugin/brain/en-us
 generated: no
 verify: python3 docs/check_examples.py
@@ -32,19 +32,27 @@ A game continues over the next messages.
 
 | You send | What you get | File |
 | :--- | :--- | :--- |
-| `play game` | A text adventure. Say `help` for its commands | `games.rive` |
-| `math game` | A calculation to solve | `games.rive` |
+| `play game` | A text adventure. `look` describes the room, and words such as `north` move you | `games.rive` |
 | `memory game` | A game in which you repeat words | `games.rive` |
 | `madlib` | A word game | `games.rive` |
 | `my checklist` | A list of checks before you go out | `checklist.rive` |
 | `poem` | A short verse of random words | `thoughts.rive` |
 
-## Proverbs fail
+## What fails
 
 Do not rely on proverb replies. `give me a proverb` selects a Python macro in
 `thoughts.rive` that imports `urllib2`. That module does not exist in Python 3.
 RiveScript then answers with `[ERR: Error when executing Python object]`. Some replies
 to `what do you know` use the same macro.
+
+Do not use `math game`. Its reply in `games.rive` uses a `<rnd>` tag that the RiveScript
+library does not have. The reply shows `undefined` in place of each number. The bot then
+accepts only the commands of the math game. Send `no` to leave it.
+
+The text adventure has no way out. Its first reply names `help`, but `help` and `exit` do
+not work in the rooms. Each later message goes to the game until you restart the program
+that runs the bot. You also cannot finish the game, because its puzzle on Mars does not
+accept the correct directions.
 
 ---
 [← Prev](configuration.md) · [Home](index.md) · [Next →](python.md)

@@ -49,6 +49,8 @@ This page shows how to put the bot behind a chat server.
 The server listens on port 8337, on all network interfaces, unless you set `--port` or
 `--host`.
 
+All clients of the server share one conversation with the bot.
+
 ## With Docker
 
 The `Dockerfile` installs `ovos-persona-server` from PyPI. It installs the plugin from

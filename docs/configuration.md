@@ -16,8 +16,11 @@ says.
 1. Install the plugin and `ovos-persona`.
 
    ```bash
-   uv pip install --prerelease=allow ovos-solver-rivescript-plugin ovos-persona
+   uv pip install --prerelease=allow ovos-solver-rivescript-plugin "ovos-persona>=0.8.0a1"
    ```
+
+   The persona below uses the `handlers` key. The stable release of `ovos-persona`
+   does not read that key.
 
 2. Save this persona as `~/.config/ovos_persona/rivescript_bot.json`.
 
@@ -34,11 +37,15 @@ says.
    {
      "intents": {
        "ovos-persona-pipeline-plugin": {
-         "default_persona": "rivescript-bot"
+         "default_persona": "rivescript-bot",
+         "handle_fallback": true
        }
      }
    }
    ```
+
+   With `"handle_fallback": true`, the low persona stage sends speech to the default
+   persona when no earlier pipeline stage matches it.
 
 4. Add the persona stages to your pipeline, then restart OpenVoiceOS. The
    [persona pipeline page](https://openvoiceos.github.io/beta-technical-manual/persona-pipeline/)
